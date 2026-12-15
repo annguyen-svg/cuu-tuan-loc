@@ -967,7 +967,8 @@ var LOADED_AT = Date.now();
 function daysLeft(iso) { if (!iso) return 0; var end = new Date(iso); end.setHours(23, 59, 59); return Math.ceil((end - now()) / 864e5); }
 function stripHtml() {
   var tag = S.round === 'VIP' ? '<span style="flex:0 0 auto;background:linear-gradient(180deg,#ffe48a,#ffb72b);display:flex;align-items:center;gap:3px"><svg width="16" height="16"><use href="#i-star"/></svg>VIP</span>'
-    : S.round === 'Chào mừng' && S.turns.left > 0 ? '<span style="flex:0 0 auto;background:#c8f0cf">Chào mừng</span>' : '';
+    : S.round === 'Chào mừng' && S.turns.left > 0 ? '<span style="flex:0 0 auto;background:#c8f0cf">Chào mừng</span>'
+    : S.round === 'Thường' && S.vip && S.vip.need > 0 ? '<span style="flex:0 0 auto;background:#fff3c4">Còn ' + S.vip.need + ' YCM lên VIP</span>' : '';
   var d = daysLeft(S.dates.kocDeadline), txt;
   if (now() < new Date(S.dates.spinStart).getTime()) txt = 'Vòng quay mở từ <b>17/12</b>';
   else if (d > 0) txt = 'Hạn nhập KOC: <b>còn ' + d + ' ngày</b>';
@@ -1238,6 +1239,7 @@ function howCard(pc) {
     '<div class="it" style="padding:4px 0"><div class="tile"><svg width="26" height="26"><use href="#deer"/></svg></div><div class="nm">Mỗi KOC nhập 16–25/12 được duyệt' + (pc ? '' : ' (nhiều brand vẫn tính 1)') + '</div><b class="plus">+1</b></div>' +
     '<div class="it" style="padding:4px 0"><div class="tile"><svg width="26" height="26"><use href="#i-star"/></svg></div><div class="nm">Mỗi KOC × brand YCM thành công trên TAP đến 30/12</div><b class="plus">+3</b></div>' +
     '<div class="it" style="padding:4px 0"><div class="tile"><svg width="26" height="26"><use href="#i-wheel"/></svg></div><div class="nm">' + S.perTurn + ' tuần lộc = 1 lượt · nhập trước ' + esc(S.dates.kocAdvice || '23/12') + ' để kịp YCM</div></div>' +
+    '<div class="it" style="padding:4px 0"><div class="tile"><svg width="26" height="26"><use href="#i-star"/></svg></div><div class="nm">Vòng <span style="font-weight:800">VIP</span>: có KOC YCM thành công 1/11–15/12, hoặc từ <span style="font-weight:800">' + ((S.vip && S.vip.min) || 5) + ' KOC × brand</span> YCM thành công 16–30/12</div></div>' +
     '<div class="it" style="padding:4px 0"><div class="tile"><svg width="26" height="26"><use href="#i-sack"/></svg></div><div class="nm">Cứu đủ <span style="font-weight:800">' + S.jar.min + ' chú</span>: mở khoá Túi quà ông Noel</div></div></div>';
 }
 function onTheWay() {
