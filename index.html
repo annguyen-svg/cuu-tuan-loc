@@ -1868,11 +1868,16 @@ qa('.js-snd').forEach(function (b) {
   };
 });
 sndSync();
-/* Tiếng "pop" khi bấm nút; CTV đã đăng nhập sẵn (không điền email) thì nhạc nền bắt đầu ở lần chạm đầu tiên */
+/* Tiếng "pop" khi bấm nút. Trình duyệt chặn tự phát nhạc khi mới mở trang, nên nhạc nền bắt đầu ở lần chạm/bấm phím đầu tiên, ở bất kỳ màn nào */
+function firstTouch(e) {
+  if (!window.Snd || (e.target.closest && e.target.closest('.js-snd'))) return;
+  Snd.startMusic();
+}
+document.addEventListener('keydown', firstTouch, true);
 document.addEventListener('pointerdown', function (e) {
   if (!window.Snd) return;
   Snd.unlock();
-  if (S && !$('v-main').classList.contains('hidden')) Snd.startMusic();
+  firstTouch(e);
   if (e.target.closest('.js-snd [data-snd]') || e.target.closest('#spin1')) return;
   if (e.target.closest('button,.btn,a,[data-tab],.helpbtn,.js-me,.res')) Snd.click();
 }, true);
