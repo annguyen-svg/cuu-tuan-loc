@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#24365f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Coiny&display=swap">
 <style>
 :root{
   --ink:#4a2a14; --snow:#f3f7fc; --kraft:#f3e2c4; --kraft2:#e9d1a8; --cream:#fff8ea;
@@ -293,6 +294,345 @@ a{color:inherit}
 .bxfoot{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px auto 4px;font-size:12px;font-weight:700;color:#9a8a7a}
 .bxfoot .bxlogo{height:20px;width:35px}
 @media (min-width:1024px){.pctop{gap:10px}.pctabs a{white-space:nowrap}.pctop .bxlogo{height:24px;width:42px}}
+/* Thanh trên máy tính: chữ "Cứu Tuần Lộc" không xuống dòng; màn 1024–1279px thì thu gọn các tab */
+@media (min-width:1024px){.pctop .brand{white-space:nowrap;flex:0 0 auto}.pctabs{min-width:0}.pctop .who b{max-width:140px}}
+@media (min-width:1024px) and (max-width:1279px){.pctop{padding:12px 14px;gap:8px}.pctop .brand{font-size:18px}.pctabs{margin-left:4px;gap:2px}.pctabs a{padding:4px 9px 4px 6px;font-size:14px}}
+@media (min-width:1024px) and (max-width:1179px){.pctabs a svg{display:none}.pctabs a{padding:5px 10px}.pctop .mebox .who small{display:none}}
+/* Vòng quay v2: đĩa AI vẽ xoay bên dưới, khung đèn + kim + nút đứng yên bên trên (ảnh img/vq-*.webp) */
+.wheelwrap.v2{width:330px;height:351px;margin:2px auto 0}
+.pccenter .wheelwrap.v2{width:470px;height:500px;margin:0 auto}
+.wheelwrap.v2.empty{width:240px;height:256px}
+.wheelwrap.v2 img{position:absolute;user-select:none;-webkit-user-drag:none}
+.wheelwrap.v2 .wheel{left:11.02%;top:16.13%;width:77.46%;height:72.73%;transform-origin:50% 50%}
+.wheelwrap.v2 .frame{inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(40,0,60,.45))}
+.wheelwrap.v2.spinning .frame{animation:vqglow .18s ease-in-out infinite alternate}
+.wheelwrap.v2.empty img{filter:grayscale(.7) brightness(1.05)}
+@keyframes vqglow{to{filter:drop-shadow(0 10px 18px rgba(40,0,60,.45)) brightness(1.12)}}
+
+/* ===== Giao diện 3D (16/12): nền vẽ AI, sticker tuần lộc, chữ tiêu đề Coiny ===== */
+body{background:#3a1d55}
+#bg{position:fixed!important;inset:0;height:auto!important;min-height:0!important;background:#3a1d55 center/cover no-repeat}
+#bg .moon,#bg .hills,#lightsWrap{display:none}
+body.night #bg{background-image:url(img/nen-dn-dt.webp);background-position:center bottom}
+body #bg,body.night #bg{background-size:cover;background-repeat:no-repeat;background-color:#3a1d55}
+body:not(.night) #bg{background-image:url(img/nen-trong-dt.webp);background-position:center top}
+@media (min-width:1024px){
+  body.night #bg{background-image:url(img/nen-dn-pc.webp);background-position:center}
+  body:not(.night) #bg{background-image:url(img/nen-trong-pc.webp);background-position:center}
+}
+/* sticker: hoà ánh sáng nền (cam phía trên, tím phía dưới) */
+.stk{position:absolute;display:block;pointer-events:none}
+.stk img{display:block;height:100%;position:relative;z-index:1;filter:brightness(.93) saturate(.96) drop-shadow(0 0 1px rgba(60,20,80,.5)) drop-shadow(0 10px 10px rgba(40,10,60,.35))}
+.stk::after{content:"";position:absolute;inset:0;z-index:2;-webkit-mask:var(--m) 0 0/100% 100%;mask:var(--m) 0 0/100% 100%;background:linear-gradient(160deg,rgba(255,190,110,.28),rgba(255,190,110,0) 35%,rgba(110,50,170,0) 55%,rgba(90,40,150,.32));mix-blend-mode:soft-light}
+/* đăng nhập */
+.hero-chars,.hero-pc,.pc-intro{display:none!important}
+.logo .t1{background:#fff;color:#c8161d;box-shadow:0 3px 0 #8c1d17;letter-spacing:1.5px}
+.logo .t2{font-family:Coiny,"Baloo 2",sans-serif;font-weight:400;font-size:40px;line-height:1.1;color:#fff;-webkit-text-stroke:7px #8c1d17;paint-order:stroke fill;text-shadow:0 5px 0 #5a0f0c,0 10px 18px rgba(60,0,40,.45);margin-top:8px}
+.logo .t2 em{color:#fff}.logo .t2 i{color:#ffd23f}
+.lg-col{position:relative;margin-top:calc(50vh - 262px)}
+.lg-col .card{box-shadow:0 6px 0 #8c1d17,0 14px 30px rgba(80,0,60,.35)}
+.lg-stk{right:-6px;top:calc(100% + 30px);height:122px;z-index:3}
+#lg-send,#spin1{font-family:Coiny,"Baloo 2",sans-serif;font-weight:400;letter-spacing:.5px}
+@media (min-width:1024px){
+  .login-grid{display:block;padding:2vh 0 0;min-height:0}
+  .login-grid .logo{text-align:center}
+  .login-grid .logo .t2{font-size:clamp(56px,4.8vw,92px);-webkit-text-stroke:11px #8c1d17}
+  .login-grid .logo .t2 br{display:none}
+  .login-grid .logo .t2 i{margin-left:.28em}
+  .lg-col{position:absolute;left:50%;top:52vh;width:430px;margin:0 0 0 -215px}
+  .lg-stk{left:calc(100% + 90px);right:auto;top:4vh;height:24vh}
+}
+/* trang trong: chữ nằm thẳng trên nền tím phải sáng */
+.bxfoot,.bxfoot span{color:rgba(255,255,255,.88)}
+.pccenter>.muted,#t-quay .muted.pc-only{color:#f3e6ff;text-shadow:0 1px 2px rgba(40,0,60,.6)}
+#spinAll{color:#fff;text-shadow:0 1px 2px rgba(40,0,60,.6)}
+.pctop .brand{font-family:Coiny,"Baloo 2",sans-serif;font-weight:400}
+/* sticker hai bên vòng quay */
+.vq-stk{z-index:4}
+.vq-stk.l{left:-20px;bottom:-6px;height:106px}
+.vq-stk.r{right:-22px;bottom:-8px;height:112px}
+@media (min-width:1024px){
+  .vq-stk.l{left:-96px;bottom:-40px;height:180px}
+  .vq-stk.r{right:-104px;bottom:-44px;height:190px}
+}
+/* sticker neo bên phải cần bề ngang cố định */
+.vq-stk.l{width:74px}.vq-stk.r{width:89px}.lg-stk{width:81px}
+.hud .who small,.hud .who b{color:#fff;text-shadow:0 1px 3px rgba(40,0,60,.7)}
+@media (min-width:1024px){.vq-stk.l{width:126px}.vq-stk.r{width:150px}.lg-stk{width:15.9vh}}
+/* máy tính: hai chú đứng dưới tuyết, hai bên nút QUAY, không đè thẻ hai bên */
+@media (min-width:1024px){.vq-stk.l{left:-48px;bottom:-78px;height:150px;width:105px}.vq-stk.r{right:-44px;bottom:-80px;height:156px;width:123px}}
+/* tiêu đề các tab: Coiny trắng viền đỏ như tiêu đề trang đăng nhập */
+.tabcol .h2{font-family:Coiny,"Baloo 2",sans-serif;font-weight:400;font-size:26px;color:#fff;-webkit-text-stroke:5px #8c1d17;paint-order:stroke fill;text-shadow:0 3px 0 #5a0f0c}
+/* tuần lộc đứng trên tuyết: bóng dưới chân + neo xuống phần tuyết của nền */
+.stk::before{content:"";position:absolute;left:8%;right:8%;bottom:-5%;height:12%;z-index:0;border-radius:50%;background:radial-gradient(closest-side,rgba(50,15,70,.55),rgba(50,15,70,0))}
+.lg-stk::before{bottom:-14%;left:18%;right:18%;opacity:.7}
+@media (max-width:1023px){
+  .lg-stk{position:fixed;right:5vw;top:auto;bottom:4vh;height:16vh;width:10.6vh}
+  .lg-col:has(#lg-pinbox:not(.hidden)) .lg-stk{display:none}
+}
+@media (min-width:1024px) and (min-height:700px){
+  .vq-stk{position:fixed}
+  .vq-stk.l{left:calc(50% - 345px);right:auto;bottom:3vh;height:23vh;width:16vh}
+  .vq-stk.r{left:calc(50% + 195px);right:auto;bottom:3vh;height:24vh;width:19vh}
+}
+/* máy tính: ô đăng nhập luôn nằm bên phải đầu tàu (đầu tàu ở ~38,5% bề ngang ảnh nền, ảnh phủ kín theo max(100vw, 16:9)) */
+@media (min-width:1024px){
+  .lg-col{left:max(calc(50% - 215px),calc(50% - .085 * max(100vw,177.8vh) + 40px));margin-left:0}
+  .lg-stk{left:calc(100% + 44px);height:22vh;width:14.6vh}
+}
+/* đăng nhập máy tính: giữ mép trái ảnh (đầu tàu), phần bị cắt dồn sang phải */
+@media (min-width:1024px){
+  body.night #bg{background-position:left center}
+  .lg-col{left:max(calc(50% - 215px),calc(.39 * max(100vw,177.8vh) + 30px))}
+}
+@media (min-width:1024px) and (max-width:1199px){.lg-stk{display:none}}
+/* ô đăng nhập máy tính về lại giữa như bố cục B đã duyệt */
+@media (min-width:1024px){
+  .lg-col{left:50%;margin-left:-215px}
+  .lg-stk{display:block;left:calc(100% + 90px);height:24vh;width:15.9vh}
+}
+
+/* ===== Hiệu ứng theo thiết kế final (16/12): tông đỏ mận + tím, thẻ trắng có tuyết đọng, ánh đèn vòng quay ===== */
+:root{--ink:#5b1a14;--muted:#7d5a62;--cream:#fffaf4;--kraft:#fff1e6}
+body{color:#2a1512}
+/* thẻ: trắng, viền mảnh, bóng đỏ mận + bóng tím mềm, tuyết đọng phía trên */
+.card{background:#fff;border:2px solid rgba(140,29,23,.22);border-radius:20px;box-shadow:0 5px 0 #8c1d17,0 14px 28px rgba(50,10,70,.35);margin-top:14px}
+.card::before{content:"";position:absolute;left:-8px;right:-8px;top:-17px;height:32px;background:url(img/cap.svg) center/100% 100% no-repeat;filter:drop-shadow(0 3px 2px rgba(90,50,140,.25));pointer-events:none;z-index:3}
+.card.y{background:#fff8e1}
+.pctop{background:rgba(255,250,244,.96);border-bottom:0;box-shadow:0 4px 0 #8c1d17,0 10px 24px rgba(40,8,60,.35);backdrop-filter:blur(6px)}
+.nav{background:rgba(255,250,244,.97);border-top:0;box-shadow:0 -6px 22px rgba(40,8,60,.35);border-radius:22px 22px 0 0}
+.strip span,.res,.helpbtn,.mebox .ava{border-width:2px;box-shadow:0 3px 0 #8c1d17}
+.strip span{background:rgba(255,255,255,.95)}
+.jar{border-width:2px;box-shadow:0 5px 0 #6e130e,0 12px 26px rgba(60,10,60,.35)}
+/* nút: đỏ phẳng bóng nhẹ, đổ bóng đỏ mận như bản thiết kế */
+.btn{border-width:2px;box-shadow:0 6px 0 #8c1d17,0 12px 22px rgba(60,10,60,.3),inset 0 2px 0 rgba(255,255,255,.5)}
+.btn.red{background:linear-gradient(180deg,#f0503b,#d7261e 60%,#b81d16);-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(90,10,10,.55)}
+.btn.green,.btn.blue{-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #8c1d17}
+#spin1:not([disabled]){animation:spinPulse 1.6s ease-in-out infinite}
+@keyframes spinPulse{50%{box-shadow:0 6px 0 #8c1d17,0 0 0 8px rgba(255,214,120,.28),0 14px 30px rgba(255,150,80,.45),inset 0 2px 0 rgba(255,255,255,.5)}}
+/* ánh đèn vòng quay: quầng vàng ấm + 2 đèn chiếu (máy tính) */
+.vq-halo{position:absolute;left:-22%;right:-22%;top:-18%;bottom:-22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,140,.55),rgba(255,170,90,.22) 55%,rgba(255,170,90,0));mix-blend-mode:screen;pointer-events:none;z-index:-1}
+.vq-beam{display:none}
+.wheelwrap.v2.spinning .vq-halo{animation:haloPulse .5s ease-in-out infinite alternate}
+@keyframes haloPulse{to{opacity:.65;transform:scale(1.05)}}
+@media (min-width:1024px){
+  .vq-beam{display:block;position:absolute;top:-34%;width:105%;height:125%;pointer-events:none;z-index:-1;filter:blur(20px);mix-blend-mode:screen}
+  .vq-beam.l{left:-58%;background:radial-gradient(ellipse at 10% 8%,rgba(255,236,180,.8),rgba(255,200,120,.3) 45%,rgba(255,180,100,0) 75%);clip-path:polygon(0 0,22% 0,100% 85%,70% 100%)}
+  .vq-beam.r{right:-58%;background:radial-gradient(ellipse at 90% 8%,rgba(255,236,180,.8),rgba(255,200,120,.3) 45%,rgba(255,180,100,0) 75%);clip-path:polygon(78% 0,100% 0,30% 100%,0 85%)}
+}
+.wheelwrap.v2{isolation:isolate}
+/* tuyết rơi: hạt trắng mềm, phát sáng nhẹ trên nền tím */
+.snow i{background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.75);opacity:.85}
+/* popup: phủ tím mờ, thẻ trắng viền đỏ mận */
+.ov{background:rgba(30,8,45,.66);backdrop-filter:blur(3px)}
+.pop{background:#fff;border:2px solid rgba(140,29,23,.25);box-shadow:0 8px 0 #8c1d17,0 24px 50px rgba(20,0,30,.5)}
+.pop .ribbon{border-width:2px;box-shadow:0 4px 0 #8c1d17;-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.pop .amt{color:#c8161d}
+.loading{background:rgba(40,12,60,.35)}
+/* tuần lộc khẽ nhún, như đang thở */
+.stk img{transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+.vq-stk.r img{animation-delay:-1.6s}
+@keyframes breathe{50%{transform:scaleY(1.025) scaleX(.99)}}
+
+/* ===== Trang con theo thiết kế final (16/12): tiêu đề Coiny, lưới 2 cột, thẻ tuyết đọng, sticker đứng trên tuyết ===== */
+.tabcol{max-width:none;margin:0}
+.sp{position:relative;padding:2px 16px 100px}
+.sp-top{position:relative;text-align:center;margin:8px 0 22px;z-index:3}
+.sp-h{font-family:Coiny,"Baloo 2",sans-serif;font-weight:400;font-size:30px;line-height:1.15;color:#fff;-webkit-text-stroke:6px #8c1d17;paint-order:stroke fill;text-shadow:0 4px 0 #5a0f0c;margin:0}
+.sp-h em{font-style:normal;color:#ffd23f}
+.sp-sub{color:#fff;font-weight:700;font-size:14px;line-height:1.3;text-shadow:0 2px 6px rgba(40,5,60,.85);margin:4px 66px 0}
+.sp-stk{position:absolute;top:-8px;height:92px;z-index:3}
+.sp-stk.l{left:-8px}.sp-stk.r{right:-8px}
+.sp-stk.s1{aspect-ratio:.587}.sp-stk.s2{aspect-ratio:.661}.sp-stk.s4{aspect-ratio:.627}.sp-stk.s5{aspect-ratio:.79}
+.sp-stk::before{display:none}
+.sp-wrap{display:grid;gap:30px;position:relative;z-index:2}
+.sp-col{display:flex;flex-direction:column;gap:30px}
+.sp .card{margin:0;padding:18px 16px 14px}
+.ct{font-family:Coiny,"Baloo 2",sans-serif;font-weight:400;font-size:19px;line-height:1.2;display:flex;align-items:baseline;gap:8px;margin-bottom:2px;color:#2a1512}
+.ct .r{margin-left:auto;font:800 16px "Baloo 2",sans-serif;color:#2f8a45;white-space:nowrap}
+.ct .r.n{color:#7d5a62}
+.ctt{font-family:Coiny,"Baloo 2",sans-serif;font-weight:400;font-size:17px}
+.card .big{font-family:Coiny,"Baloo 2",sans-serif;font-weight:400;font-size:34px;line-height:1}
+.card .tl{font-size:17px}
+.sp .muted{color:#7d5a62;font-size:13px;line-height:1.4}
+.sp .muted.note{font-size:12.5px;margin-bottom:2px}
+.card.ice{background:linear-gradient(180deg,#eef5ff,#d9e8ff)}
+.card.gold{background:linear-gradient(180deg,#ffe07a,#f2ae25)}
+.card.pink{background:#ffe9e4}
+.sp .list .it{gap:12px;padding:9px 0;border-bottom:0;border-top:1.5px dashed #f1e2da;font-size:13px}
+.sp .list .ct+.muted+.it,.sp .list .ct+.it{border-top:0}
+.sp .it .nm{flex:1;line-height:1.25;color:#7d5a62}
+.sp .it .nm b{display:block;color:#2a1512;font-size:15px}
+.sp .tile{width:40px;height:40px;border-radius:12px;background:#fff4e2;border:0;box-shadow:inset 0 0 0 2px #f6dfbd;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sp .tile img{max-width:34px;max-height:34px}
+.sp .pill{border:0;padding:3px 11px;font-size:12px}
+.sp .p-ok{background:#dff3e3;color:#23773a}.sp .p-wait{background:#fff1cc;color:#9a6a00}.sp .p-ycm{background:#ffe1dd;color:#b3171a}
+.sp .plus{font-family:Coiny,"Baloo 2",sans-serif;font-weight:400;color:#2f8a45;font-size:18px;min-width:34px;text-align:right}
+.rd{color:#d7261e}
+/* Đang về kiểu 2 */
+.otw{display:flex;gap:14px;align-items:center}
+.otw-n{text-align:center;min-width:88px;color:#2c4a6e;line-height:1.1}
+.otw-n .big{font-size:46px;color:#2c4a6e}
+.otw-n b{font-size:14px}
+.otw-r{flex:1;border-left:2px dashed #b9cdef;padding-left:14px;font-size:15px;line-height:1.55}
+.otw-r .g{color:#2f8a45}
+.otw details{margin-top:2px;font-size:13px;line-height:1.4}
+.otw summary{color:#4a6a92;font-weight:700;cursor:pointer;list-style:none}
+.otw summary::-webkit-details-marker{display:none}
+.otw summary::after{content:" ▾"}.otw details[open] summary::after{content:" ▴"}
+.otw .tip{color:#2c4a6e;font-weight:700;margin-top:2px}
+/* Quà */
+.tot{display:flex;gap:14px;align-items:center}
+.tot img{width:70px;filter:drop-shadow(0 4px 4px rgba(120,60,0,.3))}
+.tot .big{font-size:38px;color:#5b1a14}
+.tot .muted{color:#7a4a00!important}
+.qr{display:flex;gap:12px;align-items:center}
+.qr .btn{width:auto;font-size:15px;flex:0 0 auto;padding:6px 16px}
+/* Bảng vàng */
+.podc{padding-bottom:0!important}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:10px;padding-top:4px}
+.pd{flex:1;max-width:120px;text-align:center}
+.pd img{width:30px;display:block;margin:0 auto 2px}
+.pd.p1 img{width:44px}
+.pn{font-weight:800;font-size:14px;line-height:1.1;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb{border-radius:12px 12px 0 0;font-weight:800;font-size:13px;color:#5b1a14;padding-top:6px}
+.pb span{display:block;font-family:Coiny,"Baloo 2",sans-serif;font-weight:400;font-size:30px;line-height:1.1}
+.p1 .pb{background:linear-gradient(#ffe07a,#f2ae25);height:128px}
+.p2 .pb{background:linear-gradient(#f2f3f7,#c9ccd6);height:100px}
+.p3 .pb{background:linear-gradient(#f8c896,#d98a4d);height:84px}
+.pd.me .pb{box-shadow:inset 0 0 0 3px #d7261e}
+.rk{display:flex;align-items:center;gap:12px;padding:8px;border-top:1.5px dashed #f1e2da;font-size:15px}
+.ct+.rk{border-top:0}
+.rk .no{width:30px;height:30px;border-radius:50%;background:#f3ece8;display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
+.rk .nm{flex:1;font-weight:700}
+.rk b{font-family:Coiny,"Baloo 2",sans-serif;font-weight:400;font-size:18px}
+.rk svg{width:22px;height:22px}
+.rk.me{background:#fff3d1;border-radius:12px;border-top-color:transparent}
+.rk.me+.rk{border-top-color:transparent}
+.hint{text-align:center;font-weight:700;font-size:13px;margin-top:8px}
+.jarc{display:flex;gap:12px;align-items:center;font-weight:600;font-size:13.5px;line-height:1.4}
+.jarc img{width:54px;flex:0 0 auto}
+.sp .bar.g{height:14px;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08);margin:8px 0 6px}
+.sp .bar.g i{display:block;height:100%;border-radius:10px;background:repeating-linear-gradient(45deg,#2f8a45 0 8px,#45a85b 8px 16px)}
+/* Hết lượt */
+.outw{display:flex;flex-direction:column;align-items:center;gap:16px}
+.wheelwrap.v2.empty.out{width:300px;height:319px;margin:0 auto}
+.out-c{position:absolute;left:49.75%;top:52.5%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 6px 0 #8c1d17,0 10px 24px rgba(40,0,50,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3}
+.out-c b{font-family:Coiny,"Baloo 2",sans-serif;font-weight:400;font-size:44px;line-height:1;color:#d7261e}
+.out-c span{font-size:12px;font-weight:700;color:#7d5a62}
+.outw .btn{max-width:330px}
+.soon{display:flex;align-items:center;gap:4px;font-size:14px;margin-top:4px}
+.soon svg{width:30px;height:30px}.soon svg.ghost{opacity:.3;filter:grayscale(1)}
+.soon span{margin-left:8px}
+.soon .rd{font-family:Coiny,"Baloo 2",sans-serif;font-weight:400;font-size:20px}
+#end-list .sp-top{display:none}
+@media (min-width:1024px){
+  .sp{padding:6px 24px 60px}
+  .sp-top{margin:10px 0 34px}
+  .sp-h{font-size:46px;-webkit-text-stroke:8px #8c1d17;text-shadow:0 6px 0 #5a0f0c}
+  .sp-sub{font-size:18px;margin:6px 0 0}
+  .sp-wrap{grid-template-columns:1fr 1fr;gap:34px 30px;max-width:min(1080px,calc(100vw - 44vh - 80px));margin:0 auto;align-items:start}
+  .sp-col{gap:36px}
+  .sp .card{padding:24px 22px 18px;border-radius:22px}
+  .ct{font-size:22px}.ct .r{font-size:18px}
+  .sp .muted{font-size:14.5px}
+  .sp .it .nm b{font-size:16px}
+  .sp .tile{width:46px;height:46px}.sp .tile img{max-width:38px;max-height:38px}
+  .card .big{font-size:44px}
+  .tot .big{font-size:46px}.tot img{width:84px}
+  .p1 .pb{height:150px}.p2 .pb{height:118px}.p3 .pb{height:98px}
+  .pd img{width:40px}.pd.p1 img{width:56px}
+  .wheelwrap.v2.empty.out{width:420px;height:447px}
+  .out-c b{font-size:62px}.out-c span{font-size:15px}
+  .sp-stk{position:fixed;top:auto;bottom:3vh;height:30vh;z-index:1}
+  .sp-stk::before{display:block}
+  .sp-stk.l{left:calc(50% - min(540px,50vw - 22vh - 40px) - 22vh - 20px)}
+  .sp-stk.r{right:calc(50% - min(540px,50vw - 22vh - 40px) - 22vh - 20px)}
+}
+@media (min-width:1024px) and (max-width:1199px){
+  .sp-stk{display:none}
+  .sp-wrap{max-width:calc(100vw - 48px)}
+}
+.sl{font-family:"Baloo 2",sans-serif;font-weight:800}
+@media (max-width:1023px){
+  .sp-stk.s2{top:46px;height:84px;right:-10px}
+  .ctt{font-size:15.5px}
+}
+.pop .joke{font-weight:800;font-size:15.5px;line-height:1.3;color:#5b1a14;margin:2px 4px 6px;position:relative}
+
+/* ===== Bảng vàng v2: sân khấu vinh danh ===== */
+.card.stage{background:radial-gradient(ellipse 60% 55% at 50% 30%,rgba(255,214,120,.55),rgba(255,214,120,0) 70%),linear-gradient(180deg,#d7362a,#8c1d17 75%);color:#fff;padding:14px 0 0!important;overflow:visible;border-color:rgba(255,255,255,.25)}
+.stage .rays{position:absolute;left:50%;top:6%;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,236,170,.22) 0 9deg,rgba(255,236,170,0) 9deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);animation:spin 40s linear infinite;pointer-events:none}
+.stage .pod{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:8px;padding:6px 14px 0}
+.stage .pd{flex:1;max-width:128px;text-align:center;position:relative}
+.stage .pd.none{visibility:hidden}
+.stage .av{position:relative;width:62px;height:62px;margin:0 auto 4px;border-radius:50%;background:#fff6e6;box-shadow:0 0 0 4px #d9dce6,0 6px 12px rgba(60,0,20,.4);overflow:visible}
+.stage .av img{position:absolute;left:4%;bottom:0;width:92%;border-radius:0 0 50% 50%;clip-path:circle(50% at 50% 46%)}
+.stage .p1 .av{width:84px;height:84px;box-shadow:0 0 0 5px #ffd23f,0 0 24px 6px rgba(255,214,90,.7),0 8px 14px rgba(60,0,20,.4)}
+.stage .p3 .av{box-shadow:0 0 0 4px #e9a066,0 6px 12px rgba(60,0,20,.4)}
+.stage .crown{position:absolute;left:50%;top:-30px;width:50px;margin-left:-25px;transform:rotate(-8deg);filter:drop-shadow(0 3px 2px rgba(80,20,0,.4));z-index:2}
+.stage .pn{font-weight:800;font-size:14px;line-height:1.15;color:#fff;text-shadow:0 2px 3px rgba(60,0,10,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage .pc{display:inline-block;margin:3px 0 8px;padding:1px 10px;border-radius:20px;background:rgba(255,255,255,.95);color:#8c1d17;font-weight:800;font-size:12.5px;box-shadow:0 2px 0 rgba(90,10,10,.35)}
+.stage .p1 .pc{background:#ffd23f;color:#5b1a14}
+.stage .pb{position:relative;border-radius:14px 14px 0 0;display:flex;justify-content:center;padding-top:14px}
+.stage .pb::before{content:"";position:absolute;left:-5px;right:-5px;top:-9px;height:20px;background:url(img/cap.svg) center/100% 100% no-repeat}
+.stage .pb span{font-family:Coiny,"Baloo 2",sans-serif;font-size:44px;line-height:1;color:#fff;-webkit-text-stroke:6px var(--c);paint-order:stroke fill;text-shadow:0 4px 0 var(--c)}
+.stage .p1 .pb{--c:#b5700a;height:124px;background:linear-gradient(90deg,#f2ae25,#ffe07a 45%,#f2ae25)}
+.stage .p2 .pb{--c:#7b8194;height:96px;background:linear-gradient(90deg,#b9bdca,#f4f5f9 45%,#b9bdca)}
+.stage .p3 .pb{--c:#9a531f;height:78px;background:linear-gradient(90deg,#d98a4d,#f8c896 45%,#d98a4d)}
+.stage .p1 .pb span{font-size:56px}
+.stage .pd.me .pn::after{content:" (bạn)";color:#ffd23f}
+.stage .floor{height:20px;margin-top:-2px;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#fff,#e9e2f7);box-shadow:inset 0 3px 0 rgba(140,120,190,.25)}
+/* bảng hạng */
+.rk .ava{width:30px;height:30px;border-radius:50%;background:#fff6e6;object-fit:cover;object-position:50% 70%;box-shadow:0 0 0 2px #fff}
+.rk.me{background:linear-gradient(90deg,#e64b37,#b81d16);color:#fff;border-radius:14px;box-shadow:0 4px 0 #8c1d17;margin:4px -4px}
+.rk.me .no{background:#ffd23f;color:#5b1a14}
+.rk.me .nm,.rk.me b{color:#fff}
+.rk .no{background:#f6eee9;color:#5b1a14}
+/* thanh cả đội */
+.sp .bar.g{height:18px;overflow:visible;margin:12px 0 8px}
+.sp .bar.g i{position:relative;min-width:22px}
+.sp .bar.g i img{position:absolute;right:-16px;top:50%;width:36px;margin-top:-22px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+@media (min-width:1024px){
+  .stage .av{width:72px;height:72px}.stage .p1 .av{width:98px;height:98px}
+  .stage .crown{width:60px;margin-left:-30px;top:-36px}
+  .stage .pn{font-size:16px}.stage .pc{font-size:14px}
+  .stage .p1 .pb{height:150px}.stage .p2 .pb{height:116px}.stage .p3 .pb{height:94px}
+  .stage .pb span{font-size:52px}.stage .p1 .pb span{font-size:66px}
+  .stage .rays{width:380px;height:380px;margin-left:-190px}
+}
+.card.stage{padding-top:46px!important}
+.stage .av{margin-bottom:8px}
+.stage .rays{top:12%}
+@media (min-width:1024px){.card.stage{padding-top:54px!important}}
+@media (min-width:1024px){.pc-only .ctt{font-size:14.5px}}
+
+/* ===== Popup cốt truyện 3D ===== */
+.story-scene{position:relative;height:190px;margin:8px -4px 0;border-radius:16px;overflow:hidden;background:url(img/nen-trong-dt.webp) center 62%/cover;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.story-scene::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,10,70,.15),rgba(40,10,70,.05) 60%,rgba(255,255,255,.15))}
+.storm{position:absolute;inset:-20%;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(3px 3px at 60% 20%,#fff,transparent),radial-gradient(2px 2px at 80% 60%,#fff,transparent),radial-gradient(2.5px 2.5px at 35% 75%,#fff,transparent),radial-gradient(2px 2px at 90% 15%,#fff,transparent),radial-gradient(3px 3px at 10% 85%,#fff,transparent);background-size:120px 120px;opacity:.9;animation:storm 1.6s linear infinite;transform:rotate(-18deg)}
+@keyframes storm{to{background-position:-120px 120px}}
+.story-scene .lost{position:absolute;width:52px;filter:grayscale(.5) brightness(1.1) drop-shadow(0 4px 6px rgba(40,0,60,.4));opacity:.85;animation:drift 3.4s ease-in-out infinite}
+.lost.l1{right:22%;top:14%;transform:rotate(-24deg)}
+.lost.l2{right:4%;top:40%;width:44px;transform:rotate(18deg);animation-delay:-1.2s}
+.lost.l3{right:36%;top:46%;width:38px;transform:rotate(-10deg);animation-delay:-2.2s;opacity:.7}
+@keyframes drift{50%{translate:-10px -8px}}
+.story-scene .q{position:absolute;font-family:Coiny,"Baloo 2",sans-serif;font-size:24px;color:#fff;-webkit-text-stroke:4px #7b5cc4;paint-order:stroke fill}
+.q.q1{right:20%;top:4%}.q.q2{right:3%;top:30%;font-size:20px}.q.q3{right:35%;top:36%;font-size:18px}
+.story-scene .left-deer{position:absolute;left:6px;bottom:-6px;height:168px;filter:drop-shadow(0 8px 10px rgba(40,0,60,.45))}
+.story-scene .bubble{position:absolute;left:112px;top:22px;background:#fff;border-radius:14px;padding:5px 11px;font-weight:800;font-size:14px;color:#c8161d;box-shadow:0 3px 0 #8c1d17;transform:rotate(-4deg)}
+.story-scene .bubble::after{content:"";position:absolute;left:12px;bottom:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.story-txt{font-size:14.5px;line-height:1.45;margin:12px 2px 18px}
+.story-txt b{color:#c8161d}
+.story-rules{margin:20px 0 12px;padding:16px 14px 8px;box-shadow:0 4px 0 #8c1d17,0 8px 18px rgba(50,10,60,.18)}
+.story-rules .step{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1.5px dashed #f1e2da}
+.story-rules .ct+.step{border-top:0}
+.story-rules .tile{width:42px;height:42px;border-radius:12px;background:#fff4e2;box-shadow:inset 0 0 0 2px #f6dfbd;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.story-rules .tile.gold{background:#fff1c2}
+.story-rules .tile img{max-width:34px;max-height:34px}
+.story-rules .nm{font-size:12.5px;line-height:1.3;color:#7d5a62}
+.story-rules .nm b{display:block;font-size:14.5px;color:#2a1512}
 
 </style>
 </head>
@@ -783,7 +1123,8 @@ a{color:inherit}
           <svg style="position:absolute;left:494px;top:142px;width:92px;height:120px"><use href="#candy"/></svg>
         </div>
       </div>
-      <div>
+      <div class="lg-col">
+        <div class="stk lg-stk" style="--m:url(img/st-2.webp)"><img src="img/st-2.webp" alt=""></div>
         <div class="card" style="margin-top:4px">
           <div style="font-weight:800;font-size:16px">Email đăng nhập 2bigx</div><div class="muted" style="font-size:12.5px;margin-top:-2px">Email bạn dùng để đăng nhập web booking.2bigx.com</div>
           <input class="field" id="lg-email" type="email" inputmode="email" autocomplete="email" placeholder="tenban@gmail.com">
@@ -1197,6 +1538,12 @@ var WHEEL = [
   { key: 'c200', t: '200K', c: '#e2412f', w: 1, i: 'i-coin' }
 ];
 var NS = WHEEL.length, A = 360 / NS, R = 146;
+/* Đĩa quay ảnh AI vẽ: các ô không đều nhau, đây là tâm và độ rộng đo từ ảnh (độ, theo chiều kim đồng hồ từ đỉnh) */
+var SLICE = { c10: [0, 49], brand: [44, 39], c50: [83, 39], miss: [121, 37], c20: [155.5, 32], jar: [193, 43], c100: [234.5, 40], ticket: [274.5, 40], c200: [314.5, 40] };
+function wheelImg(locked, id) {
+  return (id ? '<div class="vq-halo"></div><div class="vq-beam l"></div><div class="vq-beam r"></div>' : '') + '<img class="wheel"' + (id ? ' id="wheel"' : '') + ' src="img/vq-dia-' + (locked ? 1 : 0) + '.webp" alt="" draggable="false" style="transform:rotate(' + ROT + 'deg)">' +
+    '<img class="frame" src="img/vq-khung.webp" alt="" draggable="false">';
+}
 function pt(a, r) { return [r * Math.sin(a * Math.PI / 180), -r * Math.cos(a * Math.PI / 180)]; }
 function wheelSvg(locked) {
   var h = '';
@@ -1229,7 +1576,7 @@ function renderQuay() {
   var center;
   if (empty) {
     center = stripHtml() + '<div class="m-only">' + jarHtml(false) + '</div>' +
-      '<div class="wheelwrap empty" style="width:230px;height:230px"><div class="rim"></div><svg class="wheel" viewBox="-150 -150 300 300" style="inset:9px;width:212px;height:212px">' + wheelSvg(true) + '</svg><div class="hub" style="width:64px;height:64px"><svg width="40" height="40"><use href="#i-lock"/></svg></div></div>' +
+      '<div class="wheelwrap v2 empty">' + wheelImg(true) + '</div>' +
       '<div class="card empty-card" style="margin-top:84px;width:100%;max-width:440px">' +
       '<svg style="position:absolute;right:-8px;top:-74px;width:76px;height:89px;z-index:3"><use href="#deerPeek"/></svg>' +
       '<div style="font-weight:800;font-size:17px;line-height:1.2;padding-right:58px">Bạn chưa cứu được chú tuần lộc nào</div>' +
@@ -1239,15 +1586,14 @@ function renderQuay() {
     var left = S.turns.left, can = canSpin();
     var label = now() < new Date(S.dates.spinStart).getTime() ? 'Vòng quay mở từ 17/12' : left > 1 ? 'Quay hết ' + left + ' lượt' : left === 1 ? '' : 'Hết lượt · nhập thêm KOC để cứu tuần lộc';
     center = stripHtml() + '<div class="m-only">' + jarHtml(false) + '</div>' +
-      '<div class="wheelwrap" id="ww"><div class="rim"></div><svg class="ptr" width="' + (pc ? 56 : 46) + '" height="' + (pc ? 70 : 58) + '"' + (pc ? ' style="top:-20px"' : '') + '><use href="#ptr"/></svg>' +
-      '<svg class="wheel" id="wheel" viewBox="-150 -150 300 300" style="transform:rotate(' + ROT + 'deg)">' + wheelSvg(locked) + '</svg>' +
-      '<svg class="bulbs" viewBox="0 0 ' + (pc ? 430 : 316) + ' ' + (pc ? 430 : 316) + '">' + (pc ? bulbs(430, 24, 207, 6) : bulbs(316, 20, 152, 5)) + '</svg>' +
-      '<div class="hub"><svg width="' + (pc ? 90 : 70) + '" height="' + (pc ? 90 : 70) + '" style="margin-top:' + (pc ? 10 : 8) + 'px"><use href="#deerBust"/></svg></div></div>' +
+      '<div class="wheelwrap v2" id="ww">' + wheelImg(locked, 1) +
+        '<div class="stk vq-stk l" style="--m:url(img/st-3.webp)"><img src="img/st-3.webp" alt=""></div><div class="stk vq-stk r" style="--m:url(img/st-5.webp)"><img src="img/st-5.webp" alt=""></div></div>' +
       '<button class="btn red" id="spin1" style="margin-top:12px"' + (can ? '' : ' disabled') + '>QUAY!</button>' +
       (label ? '<button class="link" id="spinAll"' + (left > 1 && can ? '' : ' disabled style="text-decoration:none;color:var(--muted);cursor:default"') + '>' + label + '</button>' : '') +
       '<div class="muted pc-only" style="margin-top:4px">Mẹo: bấm phím <span class="kbd">Space</span> để quay</div>' +
       (S.ticker.length ? '<div class="ticker m-only"><span>' + S.ticker.map(esc).join(' · ') + '</span></div>' : '');
   }
+  if (!empty && S.turns.left === 0 && !canSpin() && now() >= new Date(S.dates.spinStart).getTime()) { renderOut(); return; }
   var html = '<div class="pcgrid-x">' +
     '<div class="pc-only">' + corralCard(true) + unlockCard() + howCard(true) + '</div>' +
     '<div class="pccenter">' + center + '</div>' +
@@ -1288,9 +1634,9 @@ function freeSpin() {
 }
 function landOn(key, dur, cb) {
   cancelAnimationFrame(spinRaf);
-  var i = 0; WHEEL.forEach(function (p, k) { if (p.key === key) i = k; });
+  var sl = SLICE[key] || [0, A];
   var w = $('wheel');
-  var target = 360 - i * A + (Math.random() * A * .6 - A * .3);
+  var target = 360 - sl[0] + (Math.random() - .5) * sl[1] * .55;
   ROT += 360 * 3 + ((target - ROT % 360) + 360) % 360;
   w.style.transition = 'transform ' + dur + 's cubic-bezier(.15,.9,.2,1)';
   w.style.transform = 'rotate(' + ROT + 'deg)';
@@ -1344,23 +1690,32 @@ function prizeText(x) {
 }
 function confetti() {
   var s = '', cs = ['#e2412f', '#ffc93c', '#3f9b4b', '#fff', '#8fd0ff'];
-  for (var i = 0; i < 44; i++) { var x = Math.random() * 300, y = Math.random() * 300; s += '<rect x="' + x + '" y="' + y + '" width="7" height="12" rx="2" fill="' + cs[i % 5] + '" stroke="#4a2a14" stroke-width="1" transform="rotate(' + Math.random() * 360 + ' ' + x + ' ' + y + ')"/>'; }
+  for (var i = 0; i < 44; i++) { var x = Math.random() * 300, y = Math.random() * 300; s += '<rect x="' + x + '" y="' + y + '" width="7" height="12" rx="2" fill="' + cs[i % 5] + '" transform="rotate(' + Math.random() * 360 + ' ' + x + ' ' + y + ')"/>'; }
   return s;
 }
+function prizeImg(k) { var m = { c10: 'c10', c20: 'c20', c50: 'c50', c100: 'c100', c200: 'c200', brand: 'brand', ticket: 've-phim', jar: 'tui-qua' }; return m[k] ? 'img/q-' + m[k] + '.webp' : ''; }
+var JOKE = {
+  cash: ['Tuần lộc vừa tha về cho bạn một túi tiền, ví ơi mở cửa!', 'Chú tuần lộc này biết đếm tiền ghê, đếm xong đưa hết cho bạn luôn!', 'Ví bạn vừa được tuần lộc nạp năng lượng Giáng sinh!', 'Ông Noel nghe tin còn phải gọi bạn là đại gia!'],
+  brand: ['Tuần lộc khuân về hộp quà xịn từ brand, nặng lưng lắm luôn!', 'Hộp quà này tuần lộc canh mãi mới giành được cho bạn đó!'],
+  ticket: ['Tuần lộc mời bạn đi xem phim, nhớ mua bắp cho tụi nó nha!', 'Vé xem phim đã về tay, rủ ai đi chung thì tuần lộc không ghen đâu!'],
+  jar: ['TRỜI ƠI! Bạn ẵm trọn Túi quà ông Noel, ông Noel cũng phải ghen tị!', 'Cả đàn tuần lộc đang hò reo tên bạn đây!']
+};
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 function popOne(x) {
   if (x.type === 'Hụt') {
-    overlay('<div class="pop"><div class="ribbon" style="background:#6f8fb3">ÚI, SĂN HỤT!</div><svg width="80" height="80" style="margin-top:10px"><use href="#i-boba"/></svg>' +
+    overlay('<div class="pop"><div class="ribbon" style="background:#7b5cc4">Ồ NÔ, HỤT RỒI!</div><img src="img/st-hut.webp" alt="" style="width:120px;margin:16px auto 4px;display:block">' +
       '<div style="font-weight:800;font-size:17px;margin:2px 0;line-height:1.2">Chú tuần lộc chạy mất rồi!<br>Chắc lại ghé quán trà sữa…</div>' +
       '<div class="muted" style="margin-bottom:12px">Túi quà đang có <b>' + vnd(S.jar.value) + '</b>, nhập thêm KOC để đuổi theo nhé!</div><button class="btn" data-close="1">ĐUỔI THEO</button></div>');
     return;
   }
   var txt = prizeText(x), money = x.type === 'Tiền mặt' || x.type === 'Túi quà';
-  var sub = money ? (S.me.hasQr ? 'Kế toán chuyển vào mã QR của bạn trong ngày hôm sau' : 'Gửi ảnh mã QR ngân hàng cho PIC trong nhóm Zalo để nhận tiền nhé') : 'PIC sẽ nhắn Zalo để gửi quà cho bạn';
+  var sub = money ? (S.me.hasQr ? 'Admin đã có mã QR của bạn, phần còn lại cứ để tuần lộc lo!' : 'Nhớ gửi ảnh mã QR ngân hàng cho <b>admin</b> trong nhóm Zalo để nhận quà nhé!') : 'Admin sẽ nhắn Zalo để gửi quà cho bạn nhé!';
+  var joke = pick(JOKE[x.type === 'Tiền mặt' ? 'cash' : x.type === 'Quà brand' ? 'brand' : x.type === 'Vé xem phim' ? 'ticket' : 'jar'] || JOKE.cash);
   overlay('<div class="pop"><svg class="rays"><use href="#rays"/></svg><svg class="burst" viewBox="0 0 300 300">' + confetti() + '</svg>' +
     '<div class="ribbon">' + (x.type === 'Túi quà' ? 'TRÚNG TÚI QUÀ ÔNG NOEL!' : 'TÌM THẤY QUÀ RỒI!') + '</div>' +
-    '<div style="position:relative;height:104px;margin-top:6px"><svg style="position:absolute;left:50%;top:6px;width:96px;height:96px;transform:translateX(-50%)"><use href="#deerBust"/></svg>' +
-    '<svg style="position:absolute;left:50%;top:48px;width:54px;height:54px;margin-left:20px"><use href="#' + prizeIcon(x.key, x.type) + '"/></svg></div>' +
-    '<div class="amt" style="font-size:' + (txt.length > 10 ? 28 : 44) + 'px">' + txt + '</div><div class="muted" style="position:relative">' + sub + '</div>' +
+    '<div style="position:relative;height:122px;margin-top:8px"><img src="img/st-2.webp" alt="" style="position:absolute;left:50%;top:-4px;height:118px;margin-left:-74px">' +
+    (prizeImg(x.key) ? '<img src="' + prizeImg(x.key) + '" alt="" style="position:absolute;left:50%;top:40px;width:72px;margin-left:8px;filter:drop-shadow(0 4px 6px rgba(60,10,40,.35))">' : '<svg style="position:absolute;left:50%;top:48px;width:54px;height:54px;margin-left:20px"><use href="#' + prizeIcon(x.key, x.type) + '"/></svg>') + '</div>' +
+    '<div class="amt" style="font-size:' + (txt.length > 10 ? 28 : 44) + 'px">' + txt + '</div><div class="joke">' + joke + '</div><div class="muted" style="position:relative">' + sub + '</div>' +
     '<div class="twobtn"><button class="btn sm green" data-share="' + esc(txt) + '">KHOE ZALO</button><button class="btn sm" data-close="1">' + (S.turns.left > 0 ? 'QUAY TIẾP' : 'XONG') + '</button></div></div>');
 }
 function popAll(res) {
@@ -1368,12 +1723,14 @@ function popAll(res) {
   res.forEach(function (x) {
     if (x.type === 'Tiền mặt' || x.type === 'Túi quà') sum += x.value;
     if (x.type === 'Quà brand' || x.type === 'Vé xem phim') gifts++;
-    h += '<div class="it"><div class="tile"><svg width="28" height="28"><use href="#' + prizeIcon(x.key, x.type) + '"/></svg></div><div class="nm"><b>' + prizeText(x) + '</b>Lượt ' + x.no + (x.round !== 'Thường' ? ' · ' + x.round : '') + '</div></div>';
+    h += '<div class="it"><div class="tile"><img src="' + spinImg(x) + '" alt="" style="width:30px;height:30px;object-fit:contain"></div><div class="nm"><b>' + prizeText(x) + '</b>Lượt ' + x.no + (x.round !== 'Thường' ? ' · ' + x.round : '') + '</div></div>';
   });
   var total = vnd(sum) + (gifts ? ' + ' + gifts + ' quà' : '');
   overlay('<div class="pop" style="padding-top:22px"><div class="ribbon" style="background:var(--green)">ĐÃ QUAY ' + res.length + ' LƯỢT</div><div class="muted">Tổng quà lần này</div>' +
-    '<div class="amt" style="font-size:' + (total.length > 12 ? 28 : 36) + 'px">' + total + '</div><div class="list" style="text-align:left;max-height:40vh;overflow:auto;margin:4px 0 6px">' + h + '</div>' +
-    '<div class="twobtn"><button class="btn sm green" data-share="' + esc(total) + '">KHOE ZALO</button><button class="btn sm" data-close="1">XONG</button></div></div>');
+    '<div class="amt" style="font-size:' + (total.length > 12 ? 28 : 36) + 'px">' + total + '</div>' +
+    (sum || gifts ? '<div class="joke">' + pick(JOKE[sum ? 'cash' : 'brand']) + '</div>' : '') + '<div class="list" style="text-align:left;max-height:40vh;overflow:auto;margin:4px 0 6px">' + h + '</div>' +
+    (sum && !S.me.hasQr ? '<div class="muted" style="margin-bottom:8px">Nhớ gửi ảnh mã QR ngân hàng cho <b>admin</b> trong nhóm Zalo để nhận quà nhé!</div>' : gifts ? '<div class="muted" style="margin-bottom:8px">Admin sẽ nhắn Zalo để gửi quà cho bạn nhé!</div>' : '') +
+    (sum || gifts ? '<div class="twobtn"><button class="btn sm green" data-share="' + esc(total) + '">KHOE ZALO</button><button class="btn sm" data-close="1">XONG</button></div>' : '<button class="btn sm" data-close="1">ĐUỔI THEO</button>') + '</div>');
 }
 function share(what) {
   var text = 'Mình vừa trúng ' + what + ' ở chương trình Cứu tuần lộc đi lạc của BigX! 🦌🎁';
@@ -1393,10 +1750,10 @@ function afterLoad() {
   if (add <= 0) return;
   var recent = S.kocs.filter(function (k) { return k.total > 0; }).slice(-2).map(function (k) { return '@' + esc(k.koc.replace(/^@/, '')) + (k.brand ? ' × ' + esc(k.brand) : '') + (k.ycm ? ' đã YCM thành công' : ' được duyệt'); }).join('<br>');
   var big = Math.min(add, 3), deerSvgs = '';
-  for (var i = 0; i < big; i++) deerSvgs += big > 1 && i !== 1 ? '<svg width="70" height="70" style="margin-top:14px"><use href="#deerBust"/></svg>' : '<svg width="92" height="92"><use href="#deerBust"/></svg>';
+  for (var i = 0; i < big; i++) deerSvgs += '<img src="img/' + (i === 1 || big === 1 ? 'st-2' : 'av-deer') + '.webp" alt="" style="' + (i === 1 || big === 1 ? 'height:120px' : 'width:64px;align-self:flex-end;margin:0 -6px 6px') + ';filter:drop-shadow(0 6px 8px rgba(60,10,40,.3))">';
   var need = S.jar.min - S.me.deer;
   overlay('<div class="pop"><svg class="rays"><use href="#rays"/></svg><div class="ribbon">VỪA CỨU THÊM ' + add + ' CHÚ!</div>' +
-    '<div style="position:relative;display:flex;justify-content:center;margin:12px 0 2px">' + deerSvgs + '</div>' +
+    '<div style="position:relative;display:flex;justify-content:center;align-items:flex-end;margin:14px 0 2px">' + deerSvgs + '</div>' +
     (recent ? '<div style="position:relative;font-weight:800;font-size:16px;line-height:1.25">' + recent + '</div>' : '') +
     '<div class="muted" style="position:relative;margin:4px 0 10px">Đàn của bạn: ' + old.deer + ' → <b style="color:var(--red2)">' + S.me.deer + ' tuần lộc</b>' +
     (addTurns > 0 ? '<br>Bạn được thêm <b>' + addTurns + ' lượt quay</b>' : '') + (need > 0 ? '<br>Còn <b>' + need + ' chú</b> nữa là mở khoá Túi quà ông Noel' : '<br><b>Bạn đã mở khoá Túi quà ông Noel!</b>') + '</div>' +
@@ -1407,22 +1764,17 @@ function afterLoad() {
 /* Thể lệ + cốt truyện */
 function story() {
   overlay('<div class="pop" style="text-align:left;padding-top:26px"><div class="ribbon">CỨU! TUẦN LỘC ĐI LẠC RỒI!</div><div style="max-height:calc(88vh - 60px);overflow:auto;margin:0 -6px;padding:0 6px">' +
-    '<div class="map" style="height:180px;margin-top:6px"><svg viewBox="0 0 300 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">' +
-    '<path d="M20 170 C60 120 90 160 130 110 C170 60 210 120 250 60 C265 40 280 40 290 30" fill="none" stroke="#c9a77a" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>' +
-    '<path d="M0 150 C40 140 70 175 120 170 C170 165 200 190 300 175 V200 H0Z" fill="#fff" stroke="#4a2a14" stroke-width="2.5"/>' +
-    '<g stroke="#4a2a14" stroke-width="2.5" stroke-linejoin="round"><path d="M250 120 l14-30 14 30z" fill="#3f9b4b"/><path d="M40 70 l10-22 10 22z" fill="#3f9b4b"/><path d="M58 76 l8-16 8 16z" fill="#2b7a37"/></g>' +
-    '<use href="#sled" x="8" y="122" width="68" height="44"/><use href="#santa" x="38" y="110" width="28" height="28"/>' +
-    '<use href="#pin" x="110" y="70" width="22" height="30"/><use href="#deer" x="136" y="62" width="34" height="34"/>' +
-    '<use href="#pin" x="196" y="96" width="22" height="30"/><use href="#i-boba" x="220" y="90" width="30" height="30"/>' +
-    '<use href="#pin" x="248" y="16" width="22" height="30"/><use href="#deer" x="266" y="24" width="32" height="32"/></svg>' +
-    '<span class="pinlbl" style="left:27%;top:50%">Đà Lạt</span><span class="pinlbl" style="left:54%;top:64%">Quán trà sữa</span><span class="pinlbl" style="left:64%;top:24%">Group Zalo</span></div>' +
-    '<div style="font-size:14px;margin:10px 2px 12px;line-height:1.35">Bão tuyết thổi bay đàn tuần lộc của ông Noel. Ông chỉ còn 1 chú bé tí, kéo xe quà không nổi. Giúp ông tìm lại đàn trước tối 30/12 nhé!</div>' +
-    '<div class="card hasrib" style="box-shadow:none"><span class="ribbon-h">Cách cứu tuần lộc</span>' +
-    '<div class="step"><span class="no">1</span><div class="nm"><b>Mỗi KOC được duyệt: +1 chú</b>Nhập 16–25/12, nhiều brand vẫn tính 1</div></div>' +
-    '<div class="step"><span class="no">2</span><div class="nm"><b>Mỗi KOC × brand YCM thành công: +3 chú</b>Tính đến hết 30/12. Nhập trước ' + esc(S.dates.kocAdvice || '23/12') + ' để kịp</div></div>' +
-    '<div class="step"><span class="no">3</span><div class="nm"><b>' + S.perTurn + ' chú = 1 lượt quay quà</b>Lượt đầu tiên chắc chắn có quà</div></div>' +
-    '<div class="step"><span class="no" style="background:var(--gold);color:var(--ink)">★</span><div class="nm"><b>Cứu đủ ' + S.jar.min + ' chú: mở khoá Túi quà</b>Giải lớn nhất, tăng thêm ' + Math.round(S.jar.step / 1000) + 'k mỗi đêm</div></div></div>' +
-    '<div class="muted" style="font-size:12px;margin:-4px 2px 10px">Quà số lượng có hạn, cơ cấu giải có thể điều chỉnh theo số quà còn lại. Tiền mặt chuyển qua mã QR ngân hàng bạn gửi PIC.</div>' +
+    '<div class="story-scene"><div class="storm"></div>' +
+    '<img class="lost l1" src="img/av-deer.webp" alt=""><img class="lost l2" src="img/av-deer.webp" alt=""><img class="lost l3" src="img/av-deer.webp" alt="">' +
+    '<span class="q q1">?</span><span class="q q2">?</span><span class="q q3">?</span>' +
+    '<img class="left-deer" src="img/st-4.webp" alt=""><div class="bubble">Cứu tụi mình với!</div></div>' +
+    '<div class="story-txt">Một trận <b>bão tuyết</b> thổi bay cả đàn tuần lộc của ông Noel. Giờ chỉ còn <b>1 chú bé tí</b> ôm đồng hồ cuống cuồng, một mình kéo xe quà không nổi. Cùng ông Noel tìm lại đàn trước <b>tối 30/12</b> nhé!</div>' +
+    '<div class="card story-rules"><div class="ct">Cách cứu tuần lộc</div>' +
+    '<div class="step"><div class="tile"><img src="img/av-deer.webp" alt=""></div><div class="nm"><b>Mỗi KOC được duyệt: +1 chú</b>Nhập 16–25/12, nhiều brand vẫn tính 1</div></div>' +
+    '<div class="step"><div class="tile"><img src="img/ic-star.svg" alt=""></div><div class="nm"><b>Mỗi KOC × brand YCM thành công: +3 chú</b>Tính đến hết 30/12. Nhập trước ' + esc(S.dates.kocAdvice || '23/12') + ' để kịp</div></div>' +
+    '<div class="step"><div class="tile"><img src="img/q-c50.webp" alt=""></div><div class="nm"><b>' + S.perTurn + ' chú = 1 lượt quay quà</b>Lượt đầu tiên chắc chắn có quà</div></div>' +
+    '<div class="step"><div class="tile gold"><img src="img/q-tui-qua.webp" alt=""></div><div class="nm"><b>Cứu đủ ' + S.jar.min + ' chú: mở khoá Túi quà</b>Giải lớn nhất, tăng thêm ' + Math.round(S.jar.step / 1000) + 'k mỗi đêm</div></div></div>' +
+    '<div class="muted" style="font-size:12px;margin:-4px 2px 10px">Quà số lượng có hạn, cơ cấu giải có thể điều chỉnh theo số quà còn lại. Tiền mặt nhận qua mã QR ngân hàng bạn gửi admin.</div>' +
     '<button class="btn red" data-close="1">BẮT ĐẦU SĂN!</button></div></div>');
 }
 
@@ -1435,14 +1787,14 @@ function corralCard(pc) {
     h += '<div class="pair ' + (full ? 'done' : '') + '"><svg><use href="#deer"/></svg><svg class="' + (full || d > i * per + 1 ? '' : 'ghost') + '"><use href="#deer"/></svg></div>';
   }
   var rest = d % per;
-  return '<div class="card"><div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:32px;font-weight:800;line-height:1">' + d + '</span><b>tuần lộc</b><span class="muted" style="margin-left:auto">= ' + turns + ' lượt' + (welcome ? ' + 1 chào mừng' : '') + '</span></div>' +
+  return '<div class="card"><div style="display:flex;align-items:baseline;gap:6px"><span class="big">' + d + '</span><b class="tl">tuần lộc</b><span class="muted" style="margin-left:auto">= ' + turns + ' lượt' + (welcome ? ' + 1 chào mừng' : '') + '</span></div>' +
     (d > 0 ? '<div class="corral">' + h + '</div>' : '<div class="muted" style="margin:8px 0">Chưa có chú nào, nhập KOC đầu tiên nhé.</div>') +     '<div class="muted" style="color:var(--ink)">' + (rest ? 'Còn <b style="color:var(--red2)">' + (per - rest) + ' chú</b> nữa là thêm 1 lượt.' : 'Mỗi ô ' + per + ' chú = 1 lượt.') + (pc || !rest ? '' : ' Mỗi ô ' + per + ' chú = 1 lượt.') + '</div></div>';
 }
 function unlockCard() {
   var d = S.me.deer, m = S.jar.min, pct = Math.min(100, Math.round(d / m * 100));
   if (S.jar.open) return '<div class="card" style="background:linear-gradient(180deg,#ffd24d,#f0a21a);display:flex;gap:10px;align-items:center"><svg width="46" height="46" style="flex:0 0 auto"><use href="#i-sack"/></svg><div style="flex:1"><b style="font-size:15px">Đã mở khoá Túi quà ông Noel!</b><div style="font-size:12.5px">Ô túi quà trên vòng quay của bạn đã sáng. Túi đang có <b>' + vnd(S.jar.value) + '</b></div></div></div>';
   return '<div class="card" style="background:linear-gradient(180deg,#e64b37,#a8261a);color:#fff;display:flex;gap:10px;align-items:center"><svg width="46" height="46" style="flex:0 0 auto"><use href="#i-lock"/></svg>' +
-    '<div style="flex:1"><b style="font-size:15px">Mở khoá Túi quà ông Noel</b><div class="bar" style="margin:4px 0 2px;height:13px;border-width:2px"><i style="width:' + pct + '%;background:repeating-linear-gradient(45deg,#ffc93c 0 6px,#ffe07a 6px 12px)"></i></div>' +
+    '<div style="flex:1"><b class="ctt">Mở khoá Túi quà ông Noel</b><div class="bar" style="margin:4px 0 2px;height:13px;border-width:2px"><i style="width:' + pct + '%;background:repeating-linear-gradient(45deg,#ffc93c 0 6px,#ffe07a 6px 12px)"></i></div>' +
     '<div style="font-size:12.5px">' + d + ' / ' + m + ' chú · túi đang có <b style="color:var(--gold)">' + vnd(S.jar.value) + '</b></div></div></div>';
 }
 function howCard(pc) {
@@ -1453,21 +1805,8 @@ function howCard(pc) {
     '<div class="it" style="padding:4px 0"><div class="tile"><svg width="26" height="26"><use href="#i-star"/></svg></div><div class="nm">Vòng <span style="font-weight:800">VIP</span>: có KOC YCM thành công 1/11–15/12, hoặc từ <span style="font-weight:800">' + ((S.vip && S.vip.min) || 5) + ' KOC × brand</span> YCM thành công 16–30/12</div></div>' +
     '<div class="it" style="padding:4px 0"><div class="tile"><svg width="26" height="26"><use href="#i-sack"/></svg></div><div class="nm">Cứu đủ <span style="font-weight:800">' + S.jar.min + ' chú</span>: mở khoá Túi quà ông Noel</div></div></div>';
 }
-function onTheWay() {
-  var seen = {}, pend = [], wait = [], plus = 0;
-  S.kocs.forEach(function (k) { if (k.duyet) seen[k.koc] = 1; });
-  S.kocs.forEach(function (k) {
-    if (!k.duyet && k.inTime && !seen[k.koc]) { seen[k.koc] = 1; pend.push('@' + k.koc.replace(/^@/, '')); plus += 1; }
-    else if (k.duyet && !k.ycm) { wait.push('@' + k.koc.replace(/^@/, '') + (k.brand ? ' × ' + k.brand : '')); plus += 3; }
-  });
-  if (!plus) return '';
-  var t = [];
-  if (pend.length) t.push(esc(pend.join(', ')) + ' đang chờ duyệt (<b>+1</b>' + (pend.length > 1 ? ' mỗi KOC' : '') + ').');
-  if (wait.length) t.push(esc(wait.slice(0, 4).join(', ')) + (wait.length > 4 ? ' và ' + (wait.length - 4) + ' cặp khác' : '') + ' đã duyệt, chờ YCM (<b>+3</b> mỗi KOC × brand). Đẩy ' + (wait.length > 1 ? wait.length + ' cặp này' : 'cặp này') + ' YCM thành công là rước thêm ' + wait.length * 3 + ' chú!');
-  return '<div class="card hasrib"><span class="ribbon-h" style="background:#6f8fb3">Đang trên đường về</span><div class="walk"><svg width="34" height="34"><use href="#deer"/></svg><svg width="34" height="34"><use href="#deer"/></svg><svg width="34" height="34"><use href="#deer"/></svg><svg width="34" height="34"><use href="#deer"/></svg><b style="margin-left:auto;font-size:22px;color:#2c4a6e">+' + plus + ' chú</b></div><div class="muted" style="color:var(--ink);line-height:1.3">' + t.join(' ') + '</div></div>';
-}
 function kocList() {
-  if (!S.kocs.length) return '<div class="card"><b>Từ KOC của bạn</b><div class="muted" style="margin:6px 0 8px">Chưa có KOC nào. Nhập KOC trên web booking, BigX duyệt xong là có tuần lộc.</div><button class="btn red sm" data-open="booking">NHẬP KOC NGAY →</button></div>';
+  if (!S.kocs.length) return '<div class="card"><div class="ct">Từ KOC của bạn</div><div class="muted" style="margin:6px 0 8px">Chưa có KOC nào. Nhập KOC trên web booking, BigX duyệt xong là có tuần lộc.</div><button class="btn red sm" data-open="booking">NHẬP KOC NGAY →</button></div>';
   /* Tách 2 nguồn tuần lộc: KOC được duyệt (+1 mỗi KOC) và KOC × brand YCM thành công (+3 mỗi cặp) */
   var list = S.kocs.slice().reverse(), seen = {}, ok = [], ycm = [];
   list.forEach(function (k) {
@@ -1488,7 +1827,7 @@ function kocList() {
   S.kocs.forEach(function (k) { okSum += k.dDeer != null ? k.dDeer : (k.tinh === 'Có' && k.duyet ? 1 : 0); });
   ycm.forEach(function (x) { ycmSum += x.plus; });
   function head(title, note, sum) {
-    return '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>' + title + '</b><b class="plus" style="font-size:18px">+' + sum + ' chú</b></div><div class="muted" style="font-size:12.5px;margin-bottom:2px">' + note + '</div>';
+    return '<div class="ct">' + title + '<span class="r">+' + sum + ' chú</span></div><div class="muted note">' + note + '</div>';
   }
   var c1 = '<div class="card list">' + head('KOC được duyệt', '+1 chú mỗi KOC · 1 KOC nhiều brand vẫn tính 1', okSum) + ok.map(function (x) { return x.html; }).join('') + '</div>';
   var c2 = '<div class="card list">' + head('KOC × brand YCM thành công', '+3 chú mỗi cặp KOC × brand YCM thành công trên TAP', ycmSum) +
@@ -1497,26 +1836,8 @@ function kocList() {
     }).join('') : '<div class="muted" style="margin:6px 0 2px">Chưa có cặp nào. KOC đã duyệt, đẩy YCM thành công là được thêm 3 chú mỗi cặp.</div>') + '</div>';
   return c1 + c2;
 }
-function renderDan() {
-  $('t-dan').innerHTML = '<div class="h2"><svg width="40" height="40"><use href="#deerBust"/></svg>Đàn của bạn</div>' + corralCard(false) + unlockCard() + onTheWay() + kocList() + howCard(false).replace('card y list', 'card y list');
-  bindOpen($('t-dan'));
-}
 
 /* ---------------- quà ---------------- */
-var PILL = { 'Chờ chuyển khoản': ['Chờ chuyển', 'p-wait'], 'Đã chuyển khoản': ['Đã chuyển', 'p-ok'], 'Chờ gửi': ['Đang gửi', 'p-wait'], 'Đã gửi': ['Đã gửi', 'p-ok'] };
-function renderQua() {
-  var cash = 0, gifts = 0;
-  S.spins.forEach(function (x) { if (x.type === 'Tiền mặt' || x.type === 'Túi quà') cash += x.value; if (x.type === 'Quà brand' || x.type === 'Vé xem phim') gifts++; });
-  var list = S.spins.map(function (x) {
-    var p = PILL[x.status];
-    return '<div class="it"><div class="tile"><svg width="28" height="28"><use href="#' + prizeIcon(null, x.type) + '"/></svg></div><div class="nm"><b>' + (x.type === 'Quà brand' ? 'Quà brand' : x.type === 'Hụt' ? 'Săn hụt' : prizeText(x)) + '</b>' + esc(x.at) + (x.round === 'Chào mừng' ? ' · Chào mừng' : x.round === 'Đặc biệt' ? ' · Túi quà đặc biệt' : '') + '</div>' + (p ? '<span class="pill ' + p[1] + '">' + p[0] + '</span>' : '') + '</div>';
-  }).join('');
-  $('t-qua').innerHTML = '<div class="h2"><svg width="40" height="52" style="margin:-10px 0 -6px"><use href="#gifts"/></svg>Quà của bạn<svg width="44" height="58" style="margin:-14px 0 -8px auto"><use href="#stocking"/></svg></div>' +
-    '<div class="card" style="display:flex;gap:10px;align-items:center"><svg width="50" height="50"><use href="#i-coin"/></svg><div style="flex:1"><div style="font-size:28px;font-weight:800;line-height:1">' + vnd(cash) + '</div><div class="muted">tiền mặt đã trúng' + (gifts ? ' · ' + gifts + ' quà' : '') + '</div></div></div>' +
-    (S.spins.length ? '<div class="card list">' + list + '</div>' : '<div class="card"><div class="muted">Chưa quay lượt nào. Quà sẽ hiện ở đây sau mỗi lượt quay.</div></div>') +
-    (S.me.hasQr ? '' : '<div class="card y" style="display:flex;gap:8px;align-items:center"><div style="flex:1"><b>Chưa gửi mã QR?</b><div class="muted" style="color:var(--ink)">Gửi ảnh QR ngân hàng cho PIC trong nhóm Zalo để nhận tiền.</div></div><button class="btn sm blue" style="width:auto;font-size:14px" data-open="zalo">MỞ ZALO</button></div>');
-  bindOpen($('t-qua'));
-}
 /* Bấm vào tên ở thanh trên để hiện nút Đăng xuất */
 function logout() { api('logout'); LS.del('ctl_token'); S = null; $('overlays').innerHTML = ''; show('v-login'); }
 qa('.js-me').forEach(function (m) {
@@ -1568,29 +1889,94 @@ function feedCard() {
   if (!S.ticker.length) return '';
   return '<div class="card list feed"><b>Vừa trúng</b>' + S.ticker.slice(0, 5).map(function (t) { return '<div class="it"><div class="tile" style="width:32px;height:32px"><svg width="24" height="24"><use href="#i-gift"/></svg></div><div class="nm"><b>' + esc(t) + '</b></div></div>'; }).join('') + '</div>';
 }
+
+/* ---------------- trang con theo thiết kế final (16/12) ---------------- */
+var SPST = { 1: 'l s1', 2: 'r s2', 4: 'r s4', 5: 'r s5' };
+function spHead(t, sub, st) {
+  return '<div class="sp-top"><h2 class="sp-h">' + t + '</h2><div class="sp-sub">' + sub + '</div>' +
+    '<div class="stk sp-stk ' + SPST[st] + '" style="--m:url(img/st-' + st + '.webp)"><img src="img/st-' + st + '.webp" alt=""></div></div>';
+}
+function spPage(head, c1, c2) { return '<div class="sp">' + head + '<div class="sp-wrap"><div class="sp-col">' + c1 + '</div><div class="sp-col">' + c2 + '</div></div></div>'; }
+function onTheWay() {
+  var seen = {}, pend = [], wait = [];
+  S.kocs.forEach(function (k) { if (k.duyet) seen[k.koc] = 1; });
+  S.kocs.forEach(function (k) {
+    if (!k.duyet && k.inTime && !seen[k.koc]) { seen[k.koc] = 1; pend.push('@' + k.koc.replace(/^@/, '')); }
+    else if (k.duyet && !k.ycm) wait.push('@' + k.koc.replace(/^@/, '') + (k.brand ? ' × ' + k.brand : ''));
+  });
+  var plus = pend.length + wait.length * 3;
+  if (!plus) return '';
+  var rows = (pend.length ? '<div><b>' + pend.length + ' KOC</b> chờ duyệt <b class="g">+' + pend.length + '</b></div>' : '') +
+    (wait.length ? '<div><b>' + wait.length + ' cặp</b> chờ YCM <b class="g">+' + wait.length * 3 + '</b></div>' : '');
+  var names = (pend.length ? '<div><b>Chờ duyệt:</b> ' + esc(pend.join(', ')) + '</div>' : '') +
+    (wait.length ? '<div><b>Chờ YCM:</b> ' + esc(wait.join(', ')) + '</div><div class="tip">Đẩy ' + (wait.length > 1 ? wait.length + ' cặp này' : 'cặp này') + ' YCM thành công là rước thêm ' + wait.length * 3 + ' chú!</div>' : '');
+  return '<div class="card ice otw"><div class="otw-n"><div class="big">+' + plus + '</div><b>chú đang về</b></div><div class="otw-r">' + rows + '<details><summary>Xem tên KOC</summary>' + names + '</details></div></div>';
+}
+function renderDan() {
+  $('t-dan').innerHTML = spPage(spHead('Đàn của bạn', 'Cứu thêm tuần lộc để có lượt quay mới', 1), corralCard(false) + unlockCard() + onTheWay(), kocList());
+  bindOpen($('t-dan'));
+}
+var PILL = { 'Chờ chuyển khoản': ['Chờ nhận', 'p-wait'], 'Đã chuyển khoản': ['Đã nhận', 'p-ok'], 'Chờ gửi': ['Đang gửi', 'p-wait'], 'Đã gửi': ['Đã gửi', 'p-ok'] };
+var PIMG = { 10000: 'c10', 20000: 'c20', 50000: 'c50', 100000: 'c100', 200000: 'c200' };
+function spinImg(x) {
+  if (x.type === 'Hụt') return 'img/st-hut.webp';
+  if (x.type === 'Quà brand') return 'img/q-brand.webp';
+  if (x.type === 'Vé xem phim') return 'img/q-ve-phim.webp';
+  if (x.type === 'Túi quà') return 'img/q-tui-qua.webp';
+  return 'img/q-' + (PIMG[x.value] || 'c50') + '.webp';
+}
+function renderQua() {
+  var cash = 0, gifts = 0;
+  S.spins.forEach(function (x) { if (x.type === 'Tiền mặt' || x.type === 'Túi quà') cash += x.value; if (x.type === 'Quà brand' || x.type === 'Vé xem phim') gifts++; });
+  var list = S.spins.map(function (x) {
+    var p = PILL[x.status];
+    return '<div class="it"><div class="tile"><img src="' + spinImg(x) + '" alt=""></div><div class="nm"><b>' + (x.type === 'Quà brand' ? 'Quà brand' : x.type === 'Hụt' ? 'Săn hụt' : prizeText(x)) + '</b>' + esc(x.at) + (x.round === 'Chào mừng' ? ' · Chào mừng' : x.round === 'Đặc biệt' ? ' · Túi quà đặc biệt' : '') + '</div>' + (p ? '<span class="pill ' + p[1] + '">' + p[0] + '</span>' : '') + '</div>';
+  }).join('');
+  var c1 = '<div class="card gold tot"><img src="img/q-c100.webp" alt=""><div><div class="big">' + vnd(cash) + '</div><div class="muted">tiền mặt đã trúng' + (gifts ? ' · ' + gifts + ' quà' : '') + '</div></div></div>' +
+    (S.me.hasQr ? '' : '<div class="card qr"><div style="flex:1"><div class="ct">Chưa gửi mã QR?</div><div class="muted">Gửi ảnh QR ngân hàng cho admin trong nhóm Zalo để nhận tiền.</div></div><button class="btn sm blue" data-open="zalo">MỞ ZALO</button></div>') +
+    '<div class="card ice"><div class="ct">Nhận quà thế nào?</div><div class="muted">Tiền mặt: gửi ảnh mã QR ngân hàng cho admin trong nhóm Zalo là xong.<br>Quà brand, vé phim: admin sẽ nhắn Zalo để gửi quà cho bạn.</div></div>';
+  var c2 = '<div class="card list"><div class="ct">Đã trúng<span class="r n">' + S.spins.length + ' lượt</span></div>' + (S.spins.length ? list : '<div class="muted">Chưa quay lượt nào. Quà sẽ hiện ở đây sau mỗi lượt quay.</div>') + '</div>';
+  $('t-qua').innerHTML = spPage(spHead('Quà của bạn', 'Mọi phần quà đã trúng và tình trạng chuyển quà', 5), c1, c2);
+  bindOpen($('t-qua'));
+}
+function rk(x) { return '<div class="rk' + (x.me ? ' me' : '') + '"><span class="no">' + x.no + '</span>' + (x.me ? '<img class="ava" src="img/av-deer.webp" alt="">' : '') + '<span class="nm">' + (x.me ? 'Bạn' : esc(x.name)) + '</span><b>' + x.deer + '</b><svg><use href="#deer"/></svg></div>'; }
 function renderBang() {
   var L = S.rank.list, me = S.rank.me;
-  var pod = function (x, h, w, size, bg, fs, hat) {
-    if (!x) return '<div style="width:' + w + 'px"></div>';
-    return '<div><svg width="' + size + '" height="' + size + '"><use href="#' + (hat ? 'deerHatBust' : 'deerBust') + '"/></svg><div style="background:' + bg + ';border:3px solid var(--ink);border-radius:12px 12px 0 0;height:' + h + 'px;width:' + w + 'px;font-weight:800;padding-top:2px;line-height:1.1' + (x.me ? ';outline:3px dashed var(--red);outline-offset:2px' : '') + '"><span style="font-size:' + fs + 'px">' + x.no + '</span><br><span style="font-size:12px">' + (x.me ? 'Bạn' : esc(x.name)) + '</span><br><span style="font-size:12px;color:var(--red2)">' + x.deer + ' chú</span></div></div>';
+  var crown = '<svg class="crown" viewBox="0 0 64 40"><path d="M4 34 L8 10 L22 22 L32 4 L42 22 L56 10 L60 34 Z" fill="#ffd23f" stroke="#a8580c" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="4" r="4" fill="#e2412f"/><circle cx="8" cy="10" r="3.5" fill="#e2412f"/><circle cx="56" cy="10" r="3.5" fill="#e2412f"/><rect x="6" y="30" width="52" height="6" rx="2" fill="#f2ae25"/></svg>';
+  var pod = function (x, cls) {
+    if (!x) return '<div class="pd ' + cls + ' none"><div class="pb"></div></div>';
+    return '<div class="pd ' + cls + (x.me ? ' me' : '') + '"><div class="av">' + (cls === 'p1' ? crown : '') + '<img src="img/av-deer.webp" alt=""></div>' +
+      '<div class="pn">' + (x.me ? 'Bạn' : esc(x.name)) + '</div><div class="pc">' + x.deer + ' chú</div><div class="pb"><span>' + x.no + '</span></div></div>';
   };
   var near = '';
   if (L.length > 3) {
     var from = Math.max(3, me - 2), to = Math.min(L.length, Math.max(me + 1, 6));
-    for (var i = from; i < to; i++) near += rankRow(L[i]);
+    for (var i = from; i < to; i++) near += rk(L[i]);
   }
-  var hint = '';
-  if (me > 1) { var above = L[me - 2]; hint = 'Thêm ' + (above.deer - S.me.deer + 1) + ' chú nữa là bạn vượt hạng ' + (me - 1); }
+  var hint;
+  if (me > 1) { var above = L[me - 2]; hint = 'Thêm <b class="rd">' + (above.deer - S.me.deer + 1) + ' chú</b> nữa là bạn vượt hạng ' + (me - 1); }
   else if (me === 1) hint = 'Bạn đang dẫn đầu, giữ vững nhé!';
   else hint = 'Cứu chú tuần lộc đầu tiên để có tên trên Bảng vàng';
   var teamPct = Math.min(100, Math.round(S.rank.team / S.rank.goal * 100));
-  $('t-bang').innerHTML = '<div class="h2"><svg width="36" height="36"><use href="#i-trophy"/></svg>Bảng vàng thợ săn</div>' +
-    '<div class="card" style="padding-top:8px"><div style="display:flex;justify-content:center;align-items:end;gap:6px;text-align:center">' +
-    pod(L[1], 64, 88, 64, '#dcdcdc', 20) + pod(L[0], 84, 92, 80, 'var(--gold)', 24, true) + pod(L[2], 62, 88, 58, '#e0a46b', 18) + '</div>' +
-    (L.length ? '' : '<div class="muted" style="text-align:center;margin-top:6px">Chưa ai cứu được chú nào. Bạn là người đầu tiên nhé!</div>') + '</div>' +
-    '<div class="card">' + near + '<div class="muted" style="text-align:center;margin-top:4px">' + hint + '</div>' +
-    '<div style="display:flex;gap:6px;align-items:center;margin-top:8px;background:#fff3c4;border:2px dashed var(--ink);border-radius:12px;padding:4px 8px;font-size:13px"><svg width="26" height="26" style="flex:0 0 auto"><use href="#i-sack"/></svg><div>Từ <b>' + S.jar.min + ' chú</b> mở khoá Túi quà ông Noel. ' + (S.jar.eligible ? 'Đã có <b>' + S.jar.eligible + ' thợ săn</b> mở khoá.' : 'Chưa ai mở khoá.') + ' Không ai đủ ' + S.jar.min + ' thì top 3 được quay túi quà tối 30/12.</div></div></div>' +
-    '<div class="card" style="background:#ffe3dc"><b>Cả đội đã cứu ' + S.rank.team + ' / ' + S.rank.goal + ' chú' + (S.rank.team >= S.rank.goal ? '. Vượt mốc!' : '') + '</b><div class="bar" style="margin:6px 0 4px"><i style="width:' + teamPct + '%"></i></div><div class="muted" style="color:var(--ink)">Đủ đàn thì xe quà ông Noel lên đường tối 30/12</div></div>';
+  var c1 = '<div class="card stage"><div class="rays"></div><div class="pod">' + pod(L[1], 'p2') + pod(L[0], 'p1') + pod(L[2], 'p3') + '</div>' + '<div class="floor"></div>' +
+    (L.length ? '' : '<div class="muted" style="text-align:center;padding-bottom:14px">Chưa ai cứu được chú nào. Bạn là người đầu tiên nhé!</div>') + '</div>' +
+    '<div class="card pink"><div class="ct">Cả đội đã cứu ' + S.rank.team + ' <span class="sl">/</span> ' + S.rank.goal + ' chú' + (S.rank.team >= S.rank.goal ? '. Vượt mốc!' : '') + '</div><div class="bar g"><i style="width:' + teamPct + '%"><img src="img/av-deer.webp" alt=""></i></div><div class="muted">Đủ đàn thì xe quà ông Noel lên đường tối 30/12</div></div>';
+  var c2 = '<div class="card list"><div class="ct">Quanh hạng của bạn</div>' + near + '<div class="hint">' + hint + '</div></div>' +
+    '<div class="card gold jarc"><img src="img/q-tui-qua.webp" alt=""><div>Từ <b>' + S.jar.min + ' chú</b> mở khoá Túi quà ông Noel. ' + (S.jar.eligible ? 'Đã có <b>' + S.jar.eligible + ' thợ săn</b> mở khoá.' : 'Chưa ai mở khoá.') + ' Không ai đủ ' + S.jar.min + ' thì top 3 được quay túi quà tối 30/12.</div></div>';
+  $('t-bang').innerHTML = spPage(spHead('Bảng vàng thợ săn', 'Ai cứu nhiều tuần lộc nhất?', 2), c1, c2);
+}
+function renderOut() {
+  var me = S.me, per = S.perTurn, have = me.deer % per, need = per - have, ic = '';
+  for (var i = 0; i < per; i++) ic += '<svg' + (i < have ? '' : ' class="ghost"') + '><use href="#deer"/></svg>';
+  var c1 = '<div class="outw"><div class="wheelwrap v2 empty out">' + wheelImg(true) + '<div class="out-c"><b>0</b><span>lượt còn lại</span></div></div>' +
+    '<button class="btn green" data-open="booking">NHẬP KOC NGAY →</button></div>';
+  var c2 = '<div class="card"><div class="ct">Sắp có lượt mới!</div><div class="soon">' + ic + '<span>Còn <b class="rd">' + need + ' chú</b> nữa là thêm 1 lượt quay</span></div></div>' +
+    '<div class="card list"><div class="ct">Cách rước thêm tuần lộc</div>' +
+    '<div class="it"><div class="tile"><svg width="30" height="30"><use href="#deer"/></svg></div><div class="nm"><b>Nhập KOC mới</b>được duyệt trong 16–25/12</div><span class="plus">+1</span></div>' +
+    '<div class="it"><div class="tile"><img src="img/ic-star.svg" alt=""></div><div class="nm"><b>KOC × brand YCM thành công</b>tính đến hết 30/12</div><span class="plus">+3</span></div>' +
+    (S.jar.open ? '' : '<div class="it"><div class="tile"><img src="img/q-tui-qua.webp" alt=""></div><div class="nm"><b>Đủ ' + S.jar.min + ' chú</b>mở khoá Túi quà ông Noel</div></div>') + '</div>';
+  $('t-quay').innerHTML = spPage(spHead('Hết lượt <em>rồi!</em>', 'Cứu thêm tuần lộc để quay tiếp nhé', 4), c1, c2);
+  bindOpen($('t-quay'));
 }
 
 /* ---------------- kết thúc ---------------- */
