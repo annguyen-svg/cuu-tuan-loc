@@ -640,6 +640,11 @@ body{color:#2a1512}
 .booting #v-login .lg-col .card{visibility:hidden}
 .booting .loading{background:transparent}
 
+/* ảnh khoe quà */
+.pop .brag-img{display:block;width:100%;max-width:300px;margin:12px auto 0;border-radius:14px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.bragb{margin-left:6px;border:2px solid var(--ink);background:var(--green);color:#fff;font:inherit;font-weight:800;font-size:12.5px;border-radius:999px;padding:3px 10px;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+
 body{background:#fbf4e6;background-image:none}
 .desk{width:auto;max-width:1400px;margin:16px auto;border:4px solid var(--ink);border-radius:18px}
 .desk .body{grid-template-columns:1fr 340px}
@@ -1154,6 +1159,13 @@ td{white-space:nowrap}
     <div>
       <div class="kpis" id="kpis"></div>
       <div class="blk">
+        <div class="bh"><b id="h-pay">Tổng chuyển theo CTV</b>
+          <div class="flt" id="f-pay"><span data-k="v" data-v="all" class="on">Tất cả</span><span data-k="v" data-v="old">Có khoản tồn</span><span data-k="v" data-v="noqr">Chưa có QR</span><input placeholder="Tìm CTV" data-k="q"></div>
+        </div>
+        <table id="t-pay"></table>
+        <div class="muted sum" id="s-pay"></div>
+      </div>
+      <div class="blk">
         <div class="bh"><b>Cần chuyển tiền</b>
           <div class="flt" id="f-money"><span data-k="d" data-v="today" class="on">Hôm nay</span><span data-k="d" data-v="7">7 ngày</span><span data-k="d" data-v="all">Tất cả</span><span data-k="s" data-v="wait" class="on">Chờ chuyển</span><span data-k="s" data-v="done">Đã chuyển</span><span data-k="s" data-v="any">Mọi trạng thái</span><input placeholder="Tìm CTV" data-k="q"></div>
         </div>
@@ -1186,7 +1198,7 @@ td{white-space:nowrap}
       </div>
       <div class="blk">
         <div class="bh"><b>Mail kế toán cho Dung</b></div>
-        <div class="muted" style="margin-bottom:6px">Web tự gửi lúc 09:00 mỗi ngày (số 00h00 hôm trước → 00h00 hôm nay). Gửi lại thủ công cho ngày:</div>
+        <div class="muted" style="margin-bottom:6px">Web tự gửi lúc 20:00 mỗi ngày: tổng tiền từng CTV chốt tới 20:00. Gửi lại thủ công (chốt 20:00 ngày):</div>
         <input class="field" id="m-day" type="date" style="font-size:14px;padding:6px 10px;margin:0 0 8px">
         <button class="tb" id="m-go">Gửi lại mail</button>
       </div>
@@ -1212,7 +1224,7 @@ var $ = function (id) { return document.getElementById(id); };
 var qa = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 var MEM = {};
 var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return MEM[k] || null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { MEM[k] = v; } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { delete MEM[k]; } } };
-var D = null, F = { money: { d: 'today', s: 'wait', q: '' }, gift: { s: 'wait', q: '' }, ctv: { c: 'all', q: '' } };
+var D = null, F = { pay: { v: 'all', q: '' }, money: { d: 'today', s: 'wait', q: '' }, gift: { s: 'wait', q: '' }, ctv: { c: 'all', q: '' } };
 function vnd(n) { return Math.round(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function loading(on) { $('loading').classList.toggle('hidden', !on); }
@@ -1252,7 +1264,7 @@ function load() {
 function after(r) { if (!r.ok) { alert(r.msg); return; } if (r.msg && !r.kpi) alert(r.msg); if (r.kpi) { D = r; render(); } }
 
 /* bộ lọc */
-['money', 'gift', 'ctv'].forEach(function (b) {
+['pay', 'money', 'gift', 'ctv'].forEach(function (b) {
   qa('#f-' + b + ' span').forEach(function (s) {
     s.onclick = function () {
       F[b][s.dataset.k] = s.dataset.v;
@@ -1291,6 +1303,18 @@ function render() {
       '<td><button class="tb' + (done ? ' ghost' : '') + '" data-row="' + x.row + '" data-ma="' + esc(x.ma) + '" data-st="' + (done ? 'Chờ chuyển khoản' : 'Đã chuyển khoản') + '">' + (done ? 'Bỏ đánh dấu' : 'Đã chuyển') + '</button></td></tr>';
   }).join('') || '<tr><td colspan="8" class="muted">Không có khoản nào theo bộ lọc này</td></tr>');
   $('s-money').textContent = m.length + ' khoản · ' + vnd(m.reduce(function (a, x) { return a + x.value; }, 0));
+
+var pay = (D.payout || []).filter(function (p) {
+    if (F.pay.v === 'old' && !p.old) return false;
+    if (F.pay.v === 'noqr' && p.qr) return false;
+    return hit(F.pay.q, [p.name, p.ma]);
+  });
+$('h-pay').textContent = 'Tổng chuyển theo CTV · chốt ' + (D.cut || '20:00');
+$('t-pay').innerHTML = '<tr><th>CTV</th><th>Các giải</th><th>Tổng chuyển</th><th>Mã QR</th><th></th></tr>' + (pay.map(function (p) {
+  return '<tr><td>' + esc(p.name) + ' · ' + esc(p.ma) + '</td><td>' + esc(p.prizes) + (p.old ? ' <span class="pill p-no">' + p.old + ' tồn</span>' : '') + '</td><td><b>' + vnd(p.sum) + '</b></td><td>' + (p.qr ? '<a href="' + esc(p.qr) + '" target="_blank">Xem QR</a>' : '<span class="pill p-no">Chưa có QR</span>') + '</td>' +
+    '<td><button class="tb" data-pay="' + esc(p.ma) + '" data-rows="' + p.rows.join(',') + '" data-sum="' + p.sum + '">Đã chuyển hết</button></td></tr>';
+}).join('') || '<tr><td colspan="5" class="muted">Không có bạn nào cần chuyển trong đợt này</td></tr>');
+$('s-pay').textContent = pay.length + ' bạn · ' + vnd(pay.reduce(function (a, p) { return a + p.sum; }, 0)) + ' · lượt trúng sau 20:00 vào đợt hôm sau';
 
   var g = D.gifts.filter(function (x) {
     if (F.gift.s === 'wait' && x.status === 'Đã gửi') return false;
@@ -1331,6 +1355,7 @@ function render() {
   $('log').innerHTML = D.log.map(function (l) { return esc(l.at) + ' · ' + esc(l.by) + ' · ' + esc(l.what) + (l.ma ? ' · ' + esc(l.ma) : '') + (l.note ? ' · <span class="muted">' + esc(l.note) + '</span>' : ''); }).join('<br>') || 'Chưa có';
 
   qa('[data-row]').forEach(function (b) { b.onclick = function () { api('mark', { row: +b.dataset.row, ma: b.dataset.ma, status: b.dataset.st }).then(after); }; });
+  qa('[data-pay]').forEach(function (b) { b.onclick = function () { if (confirm('Đánh dấu đã chuyển hết ' + vnd(+b.dataset.sum) + ' cho ' + b.dataset.pay + '?')) api('markCtv', { ma: b.dataset.pay, rows: b.dataset.rows.split(',').map(Number) }).then(after); }; });
   qa('[data-pin]').forEach(function (b) { b.onclick = function () { if (confirm('Gửi mã PIN mới vào email của CTV ' + b.dataset.pin + '?')) api('picPin', { ma: b.dataset.pin }).then(after); }; });
 }
 $('g-go').onclick = function () {
