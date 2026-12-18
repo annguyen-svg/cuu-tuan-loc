@@ -1336,7 +1336,7 @@ $('s-pay').textContent = pay.length + ' bạn · ' + vnd(pay.reduce(function (a,
     return hit(F.ctv.q, [x.name, x.email, x.ma]);
   }).sort(function (a, b) { return b.deer - a.deer; });
   $('t-ctv').innerHTML = '<tr><th>CTV</th><th>Email</th><th>Tuần lộc</th><th>Lượt còn / cấp</th><th>Vòng</th><th>QR</th><th>Lần vào cuối</th><th></th></tr>' + (c.map(function (x) {
-    return '<tr><td>' + esc(x.name) + ' · ' + esc(x.ma) + '</td><td>' + esc(x.email || '—') + '</td><td><b>' + x.deer + '</b></td><td>' + x.left + ' / ' + x.granted + '</td><td>' + esc(x.round) + '</td><td>' + (x.qr ? '✓' : '<span class="pill p-no">Chưa</span>') + '</td><td>' + (x.last ? esc(x.last) : '<span class="pill p-no">Chưa vào</span>') + '</td>' +
+    return '<tr><td>' + esc(x.name) + ' · ' + esc(x.ma) + '</td><td>' + esc(x.email || '—') + '</td><td><b>' + x.deer + '</b></td><td>' + x.left + ' / ' + x.granted + '</td><td>' + esc(x.round) + (x.tier ? ' <span class="pill p-no">trần ' + x.tier + '</span>' : '') + '</td><td>' + (x.qr ? '✓' : '<span class="pill p-no">Chưa</span>') + '</td><td>' + (x.last ? esc(x.last) : '<span class="pill p-no">Chưa vào</span>') + '</td>' +
       '<td>' + (x.email ? '<button class="tb ghost" data-pin="' + esc(x.ma) + '">Gửi lại PIN</button>' : '') + '</td></tr>';
   }).join('') || '<tr><td colspan="8" class="muted">Không có CTV nào theo bộ lọc này</td></tr>');
 
